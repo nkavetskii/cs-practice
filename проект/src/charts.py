@@ -1,5 +1,3 @@
-"""Построение графиков по датасету Kinopoisk TOP250."""
-
 from __future__ import annotations
 
 from pathlib import Path
@@ -18,7 +16,6 @@ DEFAULT_CHARTS_DIR = PROJECT_ROOT / "charts"
 
 
 def _save_figure(fig: plt.Figure, output_path: Path) -> Path:
-    """Сохраняет график в PNG и закрывает его."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output_path, dpi=160, bbox_inches="tight")
     plt.close(fig)
@@ -28,7 +25,6 @@ def _save_figure(fig: plt.Figure, output_path: Path) -> Path:
 def plot_rating_by_decade(
     rows: list[dict], output_dir: str | Path = DEFAULT_CHARTS_DIR
 ) -> Path:
-    """Линейный график среднего рейтинга по десятилетиям."""
     averages = average_rating_by_decade(rows)
     decades = [f"{decade}-е" for decade in averages]
     values = list(averages.values())
@@ -47,7 +43,6 @@ def plot_films_by_country(
     output_dir: str | Path = DEFAULT_CHARTS_DIR,
     top_n: int = 10,
 ) -> Path:
-    """Столбчатая диаграмма топ-10 стран по числу фильмов."""
     counts = count_by_country(rows)
     top = sorted(counts.items(), key=lambda item: (-item[1], item[0]))[:top_n]
     countries = [country for country, _ in top]
@@ -68,7 +63,6 @@ def plot_films_by_country(
 def plot_rating_histogram(
     rows: list[dict], output_dir: str | Path = DEFAULT_CHARTS_DIR
 ) -> Path:
-    """Гистограмма распределения рейтингов фильмов."""
     ratings = np.array([float(row["rating_ball"]) for row in rows])
 
     fig, ax = plt.subplots(figsize=(8, 4.8))
@@ -90,7 +84,6 @@ def plot_rating_histogram(
 def plot_year_vs_rating(
     rows: list[dict], output_dir: str | Path = DEFAULT_CHARTS_DIR
 ) -> Path:
-    """Диаграмма рассеяния: год выпуска и рейтинг фильма."""
     years = np.array([int(row["year"]) for row in rows])
     ratings = np.array([float(row["rating_ball"]) for row in rows])
 
@@ -106,7 +99,6 @@ def plot_year_vs_rating(
 def build_charts(
     rows: list[dict], output_dir: str | Path = DEFAULT_CHARTS_DIR
 ) -> list[Path]:
-    """Строит все четыре графика проекта."""
     output_path = Path(output_dir)
     return [
         plot_rating_by_decade(rows, output_path),
@@ -117,7 +109,6 @@ def build_charts(
 
 
 def main() -> list[Path]:
-    """Загружает данные и сохраняет все графики."""
     rows = load_rows(DEFAULT_CSV_PATH)
     paths = build_charts(rows)
     for path in paths:

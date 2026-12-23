@@ -1,5 +1,3 @@
-"""Загрузка и первичная подготовка данных Kinopoisk TOP250."""
-
 from __future__ import annotations
 
 import csv
@@ -10,7 +8,6 @@ DEFAULT_CSV_PATH = PROJECT_ROOT / "data" / "source.csv"
 
 
 def parse_row(raw: dict[str, str]) -> dict:
-    """Преобразует строку CSV в словарь с нужными типами."""
     return {
         "rating": int(raw["rating"]),
         "movie": raw["movie"].strip(),
@@ -21,7 +18,6 @@ def parse_row(raw: dict[str, str]) -> dict:
 
 
 def load_rows(csv_path: str | Path = DEFAULT_CSV_PATH) -> list[dict]:
-    """Читает CSV и возвращает список словарей по фильмам."""
     path = Path(csv_path)
     rows: list[dict] = []
     with path.open("r", encoding="utf-8", newline="") as file:
