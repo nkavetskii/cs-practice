@@ -55,3 +55,47 @@ def compare_countries(
         first: stats.get(first, {"count": 0, "average_rating": 0.0}),
         second: stats.get(second, {"count": 0, "average_rating": 0.0}),
     }
+
+
+def decade_of(year: int) -> int:
+    """Возвращает первое десятилетие, к которому относится год."""
+    return (year // 10) * 10
+
+
+def films_by_decade(rows: list[dict]) -> dict[int, int]:
+    """Число фильмов в топе по десятилетиям."""
+    counts = Counter(decade_of(int(row["year"])) for row in rows)
+    return dict(sorted(counts.items()))
+
+
+def average_rating_by_decade(rows: list[dict]) -> dict[int, float]:
+    """Средний рейтинг фильмов по десятилетиям."""
+    ratings: dict[int, list[float]] = defaultdict(list)
+    for row in rows:
+        ratings[decade_of(int(row["year"]))].append(float(row["rating_ball"]))
+    return {
+        decade: sum(values) / len(values)
+        for decade, values in sorted(ratings.items())
+    }
+
+
+def films_by_year(rows: list[dict]) -> dict[int, int]:
+    """Число фильмов в топе по годам выпуска."""
+    counts = Counter(int(row["year"]) for row in rows)
+    return dict(sorted(counts.items()))
+
+
+def peak_decade(rows: list[dict]) -> tuple[int, int]:
+    """Десятилетие с наибольшим числом фильмов в топе."""
+    counts = films_by_decade(rows)
+    if not counts:
+        return 0, 0
+    return max(counts.items(), key=lambda item: (item[1], -item[0]))
+
+
+def top_year(rows: list[dict]) -> tuple[int, int]:
+    """Год с наибольшим числом фильмов в топе."""
+    counts = films_by_year(rows)
+    if not counts:
+        return 0, 0
+    return max(counts.items(), key=lambda item: (item[1], -item[0]))
