@@ -99,3 +99,19 @@ def top_year(rows: list[dict]) -> tuple[int, int]:
     if not counts:
         return 0, 0
     return max(counts.items(), key=lambda item: (item[1], -item[0]))
+
+
+CURRENT_YEAR = 2026
+
+
+def film_age(year: int, current_year: int = CURRENT_YEAR) -> int:
+    """Возраст фильма: вычисляется как current_year - год выпуска."""
+    return current_year - year
+
+
+def average_age(rows: list[dict], current_year: int = CURRENT_YEAR) -> float:
+    """Средний возраст фильмов в топе на указанный год."""
+    if not rows:
+        return 0.0
+    ages = [film_age(int(row["year"]), current_year) for row in rows]
+    return sum(ages) / len(ages)
