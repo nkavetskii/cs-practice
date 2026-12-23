@@ -50,6 +50,9 @@ python src/analysis.py
 python src/charts.py
 ```
 
+Если в Windows команда `python` не находится, используйте `py -3.14`
+(или другой установленный интерпретатор Python 3.10+).
+
 - `python src/analysis.py` читает `data/source.csv`, печатает шесть ответов и
   блок NumPy, затем записывает результаты в `results/answers.txt`.
 - `python src/charts.py` сохраняет четыре графика в папку `charts/`.
